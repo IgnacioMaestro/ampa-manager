@@ -164,7 +164,9 @@ EMAIL_HOST_PASSWORD = os.getenv('AMPA_MANAGER_EMAIL_PASS')
 # EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = os.getenv('AMPA_MANAGER_EMAIL_USER', 'Avisos AFA Abendaño <kaixo@abendanogurasoak.com>')
 DEFAULT_REPLY_TO_EMAIL = os.getenv('AMPA_MANAGER_DEFAULT_REPLY_TO_EMAIL', 'info@abendanogurasoak.com')
-TEST_EMAIL_RECIPIENT = os.getenv('AMPA_MANAGER_TEST_EMAIL_RECIPIENT', 'info@abendanogurasoak.com')
+TEST_EMAIL_RECIPIENT = os.getenv('AMPA_MANAGER_TEST_EMAIL_RECIPIENT', 'web@abendanogurasoak.com')
+USE_TEST_EMAIL_INSTEAD_FAMILIES_EMAILS = os.getenv(
+    'AMPA_MANAGER_USE_TEST_EMAIL_INSTEAD_FAMILIES_EMAILS', 'False').strip().lower() in ('true', '1', 'yes', 'si')
 MEMBERSHIP_REMITTANCE_CONCEPT = 'Cuota AFA Abendano'
 LOGO_FULL_URL = 'https://drive.google.com/uc?export=view&id=1eFJMKdeHq9qvQcyo7GuvA8wro3zWPoYK'
 INFO_EMAIL = 'info@abendanogurasoak.com'

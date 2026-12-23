@@ -14,6 +14,9 @@ class Mailer:
                            body_text_content: str = None) -> MailNotifierResult:
         result: MailNotifierResult = MailNotifierResult()
 
+        if settings.USE_TEST_EMAIL_INSTEAD_FAMILIES_EMAILS and bcc_recipients:
+            bcc_recipients = [settings.TEST_EMAIL_RECIPIENT]
+
         if not cls.settings_are_ok():
             result.error_emails = bcc_recipients
             result.error = 'Email settings not configured'
