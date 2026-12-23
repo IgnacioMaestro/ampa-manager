@@ -1,5 +1,6 @@
 from typing import Optional
 
+from django.db import transaction
 from django.db.models import QuerySet
 
 from ampa_manager.activity.models.after_school.after_school_edition import AfterSchoolEdition
@@ -32,6 +33,7 @@ class AfterSchoolRemittanceCreator:
         Optional[AfterSchoolRemittance], Optional[RemittanceCreatorError]]:
         return self.create_with_amount(amount)
 
+    @transaction.atomic
     def create_with_calculator(
             self, calculator: AmountReceiptCalculator) \
             -> tuple[Optional[AfterSchoolRemittance], Optional[RemittanceCreatorError]]:
@@ -41,12 +43,14 @@ class AfterSchoolRemittanceCreator:
         after_school_registration: AfterSchoolRegistration
         for after_school_registration in after_school_registrations.iterator():
             if after_school_registration.holder.bank_account.swift_bic is None:
+                transaction.set_rollback(True)
                 return None, RemittanceCreatorError.BIC_ERROR
             AfterSchoolReceipt.objects.create(
                 amount=calculator.calculate(after_school_registration), remittance=after_school_remittance,
                 after_school_registration=after_school_registration)
         return after_school_remittance, None
 
+    @transaction.atomic
     def create_with_amount(
             self, amount: float) -> tuple[Optional[AfterSchoolRemittance], Optional[RemittanceCreatorError]]:
         after_school_remittance: AfterSchoolRemittance = AfterSchoolRemittance.objects.create_filled(self.__editions)
@@ -55,6 +59,7 @@ class AfterSchoolRemittanceCreator:
         after_school_registration: AfterSchoolRegistration
         for after_school_registration in after_school_registrations.iterator():
             if after_school_registration.holder.bank_account.swift_bic is None:
+                transaction.set_rollback(True)
                 return None, RemittanceCreatorError.BIC_ERROR
             AfterSchoolReceipt.objects.create(
                 amount=amount, remittance=after_school_remittance, after_school_registration=after_school_registration)

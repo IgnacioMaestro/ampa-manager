@@ -50,6 +50,13 @@ class TestCampsImporter(TestCase):
         self.assertEqual(CampsRegistration.objects.count(), 0)
         self.assertEqual(Child.objects.count(), 0)
 
+    def test_row_without_any_bank_account_reports_it(self):
+        result = CampsImporter(self.excel_with([self.registration_row(None)]), self.edition).run()
+
+        self.assertEqual(result.rows[0].state, Row.STATE_ERROR)
+        self.assertEqual(result.rows[0].error, 'Missing bank account')
+        self.assertEqual(CampsRegistration.objects.count(), 0)
+
     def test_importing_the_same_registration_again_does_not_duplicate_it(self):
         content = self.excel_with([
             self.registration_row(str(IBAN.generate('ES', bank_code='2095', account_code='3234567890'))),

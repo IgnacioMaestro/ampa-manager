@@ -1,5 +1,3 @@
-from typing import Optional
-
 from django.conf import settings
 from django.utils.formats import date_format
 
@@ -13,6 +11,7 @@ from ampa_manager.utils.mailer import Mailer
 class MembershipRemittanceNotifier:
     MAIL_SUBJECT = 'Cobro cuota de socio | Bazkide-kuota kobratzea'
     MAIL_TEMPLATE = 'emails/membership_remittance_email.html'
+    ERROR_NO_PAYMENT_DATE = 'La remesa no tiene fecha de pago'
 
     def __init__(self, remittance: MembershipRemittance):
         self.remittance: MembershipRemittance = remittance
@@ -28,6 +27,8 @@ class MembershipRemittanceNotifier:
         return self.__notify(self.__get_emails())
 
     def __notify(self, emails: list[str]) -> MailNotifierResult:
+        if not self.pay_date:
+            return MailNotifierResult(error=self.ERROR_NO_PAYMENT_DATE)
         return Mailer.send_template_mail(
             bcc_recipients=emails, subject=self.MAIL_SUBJECT,  body_html_template=self.MAIL_TEMPLATE,
             body_html_context=self.__get_template_context(), body_text_content=self.__get_text_content()
@@ -52,6 +53,8 @@ class MembershipRemittanceNotifier:
         )
 
     def __get_formatted_pay_date(self) -> str:
+        if not self.remittance.payment_date:
+            return ''
         return date_format(self.remittance.payment_date, "l, j \\d\\e F")
 
     def __get_formatted_pay_amount(self) -> str:

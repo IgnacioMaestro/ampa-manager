@@ -3,6 +3,7 @@ from typing import Optional
 
 from django.contrib import admin, messages
 from django.db.models import QuerySet
+from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy
 
@@ -128,7 +129,7 @@ class MembershipRemittanceAdmin(admin.ModelAdmin):
                 message = gettext_lazy('Remittance notified')
             else:
                 level = messages.ERROR
-                message = gettext_lazy('Unable to notify remittance') + f': {mark_safe(result.get_as_html())}'
+                message = format_html('{}: {}', gettext_lazy('Unable to notify remittance'), result.get_as_html())
 
             self.message_user(request=request, message=message, level=level)
 

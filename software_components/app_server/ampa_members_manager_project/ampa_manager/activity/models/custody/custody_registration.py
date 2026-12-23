@@ -10,7 +10,6 @@ from ampa_manager.activity.models.custody.custody_registration_queryset import C
 from ampa_manager.family.models.child import Child
 from ampa_manager.family.models.holder.holder import Holder
 from ampa_manager.family.models.membership import Membership
-from ampa_manager.utils.currency_utils import CurrencyUtils
 from ampa_manager.utils.utils import Utils
 
 
@@ -37,8 +36,9 @@ class CustodyRegistration(models.Model):
         return f'{self.custody_edition}, {self.child}, {self.assisted_days}, {_("days")}, {self.holder.bank_account}'
 
     def clean(self):
-        if self.holder and not self.holder.parent.family_set.filter(id=self.child.family.id).exists():
-            raise ValidationError(_('The selected bank account does not belong to the child\'s family'))
+        if hasattr(self, 'holder') and hasattr(self, 'child'):
+            if not self.holder.parent.family_set.filter(id=self.child.family.id).exists():
+                raise ValidationError(_('The selected bank account does not belong to the child\'s family'))
 
     def calculate_price(self) -> float:
         assisted_days_for_charge: int = min([self.assisted_days, self.custody_edition.max_days_for_charge])

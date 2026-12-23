@@ -4,7 +4,6 @@ from django.utils.translation import gettext_lazy as _
 from ampa_manager.academic_course.models.academic_course import AcademicCourse
 from ampa_manager.academic_course.models.active_course import ActiveCourse
 from ampa_manager.academic_course.models.level import Level
-from ampa_manager.charge.models.after_school_charge.after_school_remittance import AfterSchoolRemittance
 
 
 class RegistrationFilter(admin.SimpleListFilter):

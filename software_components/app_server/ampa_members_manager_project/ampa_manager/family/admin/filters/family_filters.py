@@ -1,5 +1,3 @@
-from typing import Optional
-
 from django.contrib import admin, messages
 from django.utils.translation import gettext_lazy as _
 
@@ -25,13 +23,12 @@ class FamilyIsMemberFilter(admin.SimpleListFilter):
     def queryset(self, request, queryset):
         if self.value():
             course: AcademicCourse = ActiveCourse.load()
-            previous_course: Optional[AcademicCourse] = ActiveCourse.get_previous()
             if self.value() == 'yes':
                 return queryset.members_in_course(course)
             elif self.value() == 'no':
                 return queryset.no_members_in_course(course)
             elif self.value() == 'last_year':
-                return queryset.members_in_course(previous_course)
+                return queryset.members_last_course()
             elif self.value() == 'renew':
                 messages.success(request, _('Showing families that were members last year, that have any child in the school this year and that have not decline membership'))
                 return queryset.membership_renew()
@@ -105,6 +102,8 @@ class FamilyDuplicated(admin.SimpleListFilter):
         if self.value():
             if self.value() == 'yes':
                 return queryset.possible_duplicated()
+            elif self.value() == 'no':
+                return queryset.exclude(id__in=queryset.possible_duplicated().values('id'))
         else:
             return queryset
 

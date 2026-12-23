@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _, gettext_lazy
 
 from ampa_manager.academic_course.models.academic_course import AcademicCourse
 from ampa_manager.academic_course.models.active_course import ActiveCourse
-from ampa_manager.academic_course.models.level import Level
+from ampa_manager.academic_course.models.level_constants import LevelConstants
 from ampa_manager.charge.models.membership_remittance import MembershipRemittance
 from ampa_manager.charge.use_cases.membership.create_membership_remittance_with_families.membership_remittance_creator import \
     MembershipRemittanceCreator
@@ -133,19 +133,19 @@ class ActiveCourseAdmin(admin.ModelAdmin):
 
     @admin.display(description=_('HH2 members'))
     def hh2_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_HH2)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_HH2)
 
     @admin.display(description=_('HH3 members'))
     def hh3_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_HH3)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_HH3)
 
     @admin.display(description=_('HH4 members'))
     def hh4_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_HH4)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_HH4)
 
     @admin.display(description=_('HH5 members'))
     def hh5_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_HH5)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_HH5)
 
     @admin.display(description=_('LH members'))
     def lh_members(self, _):
@@ -153,24 +153,24 @@ class ActiveCourseAdmin(admin.ModelAdmin):
 
     @admin.display(description=_('LH1 members'))
     def lh1_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_LH1)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_LH1)
 
     @admin.display(description=_('LH2 members'))
     def lh2_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_LH2)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_LH2)
 
     @admin.display(description=_('LH3 members'))
     def lh3_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_LH3)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_LH3)
 
     @admin.display(description=_('LH4 members'))
     def lh4_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_LH4)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_LH4)
 
     @admin.display(description=_('LH5 members'))
     def lh5_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_LH5)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_LH5)
 
     @admin.display(description=_('LH6 members'))
     def lh6_members(self, _):
-        return Statistic.get_level_members_by_total(Level.ID_LH6)
+        return Statistic.get_level_members_by_total(LevelConstants.ID_LH6)

@@ -83,9 +83,8 @@ class GenerateMembersRemittanceView(BaseMembershipCampaignView):
         return ActiveCourse.load()
 
     @classmethod
-    def get_last_course(cls) -> AcademicCourse:
-        active_course = cls.get_active_course()
-        return AcademicCourse.objects.get(initial_year=active_course.initial_year - 1)
+    def get_last_course(cls) -> Optional[AcademicCourse]:
+        return ActiveCourse.get_previous()
 
     @classmethod
     def get_course_fee(cls, course: Optional[AcademicCourse]) -> int:

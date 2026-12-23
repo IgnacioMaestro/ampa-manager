@@ -147,7 +147,7 @@ class CustodyEdition(PricePerLevel):
     @classmethod
     def are_ready_to_calculate_prices(cls, editions: QuerySet[CustodyEdition]) -> bool:
         for edition in editions:
-            if not edition.is_ready_to_calculate_prices:
+            if not edition.is_ready_to_calculate_prices():
                 return False
         return True
 

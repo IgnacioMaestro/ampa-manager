@@ -6,7 +6,6 @@ from django.utils import timezone
 from ..models.holder.holder import Holder
 from ..models.state import State
 from ...activity.admin.after_school_admin import AfterSchoolRegistrationInline
-from ...activity.models.after_school.after_school_registration import AfterSchoolRegistration
 from ...charge.models.after_school_charge.after_school_receipt import AfterSchoolReceipt
 from ...charge.models.camps.camps_receipt import CampsReceipt
 from ...charge.models.custody.custody_receipt import CustodyReceipt
@@ -29,11 +28,11 @@ class ReadOnlyHolderInline(ReadOnlyTabularInline):
     def custody_receipts(self, holder):
         return HolderAdmin.get_receipts_link(holder, CustodyReceipt)
 
-    @admin.display(description=gettext_lazy('Custody receipts'))
+    @admin.display(description=gettext_lazy('Camps receipts'))
     def camps_receipts(self, holder):
         return HolderAdmin.get_receipts_link(holder, CampsReceipt)
 
-    @admin.display(description=gettext_lazy('Custody receipts'))
+    @admin.display(description=gettext_lazy('After-school receipts'))
     def after_school_receipts(self, holder):
         return HolderAdmin.get_receipts_link(holder, AfterSchoolReceipt)
 
@@ -61,23 +60,23 @@ class HolderAdmin(admin.ModelAdmin):
 
     @admin.action(description=_("Set authorization as not sent"))
     def set_as_not_sent(self, request, queryset: QuerySet[Holder]):
-        queryset.update(state=State.NOT_SENT)
+        updated = queryset.update(authorization_state=State.NOT_SENT)
 
-        message = _("%(num_authorizations)s authorizations set as NOT sent") % {'num_authorizations': queryset.count()}
+        message = _("%(num_authorizations)s authorizations set as NOT sent") % {'num_authorizations': updated}
         self.message_user(request=request, message=message)
 
     @admin.action(description=_("Set authorization as sent"))
     def set_as_sent(self, request, queryset: QuerySet[Holder]):
-        queryset.update(state=State.SENT)
+        updated = queryset.update(authorization_state=State.SENT)
 
-        message = _("%(num_authorizations)s authorizations set as sent") % {'num_authorizations': queryset.count()}
+        message = _("%(num_authorizations)s authorizations set as sent") % {'num_authorizations': updated}
         self.message_user(request=request, message=message)
 
     @admin.action(description=_("Set authorization as signed"))
     def set_as_signed(self, request, queryset: QuerySet[Holder]):
-        queryset.update(state=State.SIGNED)
+        updated = queryset.update(authorization_state=State.SIGNED)
 
-        message = _("%(num_authorizations)s authorizations set as signed") % {'num_authorizations': queryset.count()}
+        message = _("%(num_authorizations)s authorizations set as signed") % {'num_authorizations': updated}
         self.message_user(request=request, message=message)
 
     actions = [set_as_not_sent, set_as_sent, set_as_signed]
@@ -85,16 +84,16 @@ class HolderAdmin(admin.ModelAdmin):
     def get_changeform_initial_data(self, request):
         year: int = timezone.now().year
         next_number = Holder.objects.next_order_for_year(year)
-        return {'year': year, 'number': str(next_number)}
+        return {'authorization_year': year, 'authorization_order': next_number}
 
     @admin.display(description=gettext_lazy('Custody receipts'))
     def custody_receipts(self, holder):
         return HolderAdmin.get_receipts_link(holder, CustodyReceipt)
 
-    @admin.display(description=gettext_lazy('Custody receipts'))
+    @admin.display(description=gettext_lazy('Camps receipts'))
     def camps_receipts(self, holder):
         return HolderAdmin.get_receipts_link(holder, CampsReceipt)
 
-    @admin.display(description=gettext_lazy('Custody receipts'))
+    @admin.display(description=gettext_lazy('After-school receipts'))
     def after_school_receipts(self, holder):
         return HolderAdmin.get_receipts_link(holder, AfterSchoolReceipt)

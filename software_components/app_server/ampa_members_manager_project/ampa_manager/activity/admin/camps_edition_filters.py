@@ -1,8 +1,6 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
-from ampa_manager.activity.models.camps.camps_edition import CampsEdition
-
 
 class CampsEditionHasRemittanceFilter(admin.SimpleListFilter):
     title = _('Remittance')
@@ -18,8 +16,8 @@ class CampsEditionHasRemittanceFilter(admin.SimpleListFilter):
     def queryset(self, request, queryset):
         if self.value():
             if self.value() == 'yes':
-                return CampsEdition.objects.with_remittance()
+                return queryset.with_remittance()
             elif self.value() == 'no':
-                return CampsEdition.objects.without_remittance()
+                return queryset.without_remittance()
         else:
             return queryset

@@ -61,7 +61,7 @@ class TestMembershipRemittanceCreatorOfActiveCourse(TestCase):
         self.assertIsNotNone(membership_remittance)
         self.assertEqual(MembershipReceipt.objects.count(), 1)
 
-    def test_create_one_membership_of_the_year_not_included_but_family_declined(self):
+    def test_create_one_membership_of_the_year_is_included_although_family_declined_next_year(self):
         membership: Membership = baker.make(Membership, family=self.family, academic_course=self.academic_course)
         membership.family.decline_membership = True
         membership.family.save()
@@ -70,8 +70,8 @@ class TestMembershipRemittanceCreatorOfActiveCourse(TestCase):
         error: Optional[RemittanceCreatorError]
         membership_remittance, error = MembershipRemittanceCreatorOfActiveCourse.create()
 
-        self.assertIsNone(membership_remittance)
-        self.assertEqual(error, RemittanceCreatorError.NO_FAMILIES)
+        self.assertIsNone(error)
+        self.assertEqual(membership_remittance.receipts.get().family, self.family)
 
     def test_create_one_membership_of_the_year_not_included_because_receipt_other_year(self):
         membership: Membership = baker.make(Membership, family=self.family, academic_course=self.academic_course)

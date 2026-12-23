@@ -115,9 +115,7 @@ class StringUtils:
     def fix_accents(value: str) -> Optional[str]:
         if value:
             for wrong, right in SURNAMES.items():
-                pattern = rf'\b{wrong}\b'
-                if re.search(pattern, value, re.IGNORECASE):
-                    value = re.sub(pattern, right, value)
+                value = re.sub(rf'\b{wrong}\b', right, value, flags=re.IGNORECASE)
             return value
         return None
 

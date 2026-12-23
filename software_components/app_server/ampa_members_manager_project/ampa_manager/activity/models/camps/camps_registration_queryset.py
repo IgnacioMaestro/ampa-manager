@@ -1,5 +1,3 @@
-from itertools import count
-
 from django.db.models import F
 from django.db.models.query import QuerySet
 

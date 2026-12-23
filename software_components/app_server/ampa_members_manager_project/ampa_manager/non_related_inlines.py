@@ -3,9 +3,8 @@ from functools import partial
 from django.forms import modelformset_factory
 from django.forms.models import BaseModelFormSet
 
-from django.contrib import admin
 from django.contrib.admin.checks import InlineModelAdminChecks
-from django.contrib.admin.options import flatten_fieldsets
+from django.contrib.admin.utils import flatten_fieldsets
 from django.forms import ALL_FIELDS
 from django.forms.models import modelform_defines_fields
 from ampa_manager.read_only_inline import ReadOnlyStackedInline, ReadOnlyTabularInline

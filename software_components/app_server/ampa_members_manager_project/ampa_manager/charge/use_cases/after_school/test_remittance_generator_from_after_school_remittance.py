@@ -5,9 +5,9 @@ from model_bakery import baker
 
 from ampa_manager.academic_course.models.academic_course import AcademicCourse
 from ampa_manager.academic_course.models.active_course import ActiveCourse
+from ampa_manager.charge.models.after_school_charge.after_school_remittance import AfterSchoolRemittance
 from ampa_manager.charge.remittance import Remittance
 from ampa_manager.family.models.bank_account.bank_bic_code import BankBicCode
-from ampa_manager.models import AfterSchoolRemittance
 from ampa_manager.tests.generator_adder import bic_generator, phonenumbers_generator, iban_generator
 from .remittance_generator_from_after_school_remittance import RemittanceGeneratorFromAfterSchoolRemittance
 from ..remittance_creator_error import RemittanceCreatorError

@@ -1,5 +1,3 @@
-from typing import Optional
-
 from django.db.models import Q
 from django.db.models.query import QuerySet
 from django.db.models import Count
@@ -63,7 +61,10 @@ class FamilyQuerySet(QuerySet):
             camps_holder__isnull=False, after_school_holder__isnull=False)
 
     def members_last_course(self):
-        return self.members_in_course(ActiveCourse.get_previous())
+        previous_course = ActiveCourse.get_previous()
+        if previous_course is None:
+            return self.none()
+        return self.members_in_course(previous_course)
 
     def members_in_course(self, academic_course: AcademicCourse):
         return self.filter(membership__academic_course=academic_course)
@@ -122,7 +123,7 @@ class FamilyQuerySet(QuerySet):
         return self.members_last_course().no_declined_membership().has_any_school_children()
 
     def membership_no_renew_no_school_children(self):
-        return self.members_last_course().has_no_school_children()
+        return self.members_last_course().no_declined_membership().has_no_school_children()
 
     def membership_no_renew_declined(self):
         return self.members_last_course().declined_membership()

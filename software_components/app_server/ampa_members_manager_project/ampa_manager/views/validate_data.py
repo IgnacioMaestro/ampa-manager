@@ -231,9 +231,9 @@ def get_parents_with_zero_or_more_than_one_families() -> TitledList:
     wrong_parents = []
 
     for parent in Parent.objects.has_multiple_families():
-        parent_element = TitledList(parent.get_html_link)
+        parent_element = TitledList(parent.get_html_link())
         for family in parent.family_set.all():
-            parent_element.append_element(family.get_html_link)
+            parent_element.append_element(family.get_html_link())
         wrong_parents.append(parent_element)
 
     for parent in Parent.objects.has_no_family():

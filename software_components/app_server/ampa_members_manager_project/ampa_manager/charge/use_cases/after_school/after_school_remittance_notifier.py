@@ -12,6 +12,7 @@ from ampa_manager.utils.mailer import Mailer
 class AfterSchoolRemittanceNotifier:
     MAIL_SUBJECT = 'Cuota de extraescolares | Eskolaz kanpoko kuota'
     MAIL_TEMPLATE = 'emails/after_school_remittance_email.html'
+    ERROR_NO_PAYMENT_DATE = 'La remesa no tiene fecha de pago'
     TYPE_ENROLLMENT = 'ENROLLMENT'
     TYPE_FIRST_FEE = 'FIRST_FEE'
     TYPE_LAST_FEE = 'LAST_FEE'
@@ -29,6 +30,8 @@ class AfterSchoolRemittanceNotifier:
         return self.__notify(self.__get_remittance_emails())
 
     def __notify(self, emails: list[str]) -> MailNotifierResult:
+        if not self.pay_date:
+            return MailNotifierResult(error=self.ERROR_NO_PAYMENT_DATE)
         return Mailer.send_template_mail(
             bcc_recipients=emails,
             subject=self.MAIL_SUBJECT,
@@ -73,6 +76,8 @@ class AfterSchoolRemittanceNotifier:
             return gettext('Unknown renew status')
 
     def __get_formatted_pay_date(self) -> str:
+        if not self.remittance.payment_date:
+            return ''
         return date_format(self.remittance.payment_date, "l, j \\d\\e F")
 
     def __get_remittance_emails(self):
