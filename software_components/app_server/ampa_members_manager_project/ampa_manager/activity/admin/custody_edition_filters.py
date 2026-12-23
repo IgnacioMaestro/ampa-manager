@@ -1,8 +1,6 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
-from ampa_manager.activity.models.custody.custody_edition import CustodyEdition
-
 
 class CustodyEditionHasRemittanceFilter(admin.SimpleListFilter):
     title = _('Remittance')
@@ -18,9 +16,9 @@ class CustodyEditionHasRemittanceFilter(admin.SimpleListFilter):
     def queryset(self, request, queryset):
         if self.value():
             if self.value() == 'yes':
-                return CustodyEdition.objects.with_remittance()
+                return queryset.with_remittance()
             elif self.value() == 'no':
-                return CustodyEdition.objects.without_remittance()
+                return queryset.without_remittance()
         else:
             return queryset
 
@@ -39,8 +37,8 @@ class CustodyEditionAcademicCourse(admin.SimpleListFilter):
     def queryset(self, request, queryset):
         if self.value():
             if self.value() == 'current':
-                return CustodyEdition.objects.of_current_academic_course()
+                return queryset.of_current_academic_course()
             elif self.value() == 'previous':
-                return CustodyEdition.objects.of_previous_academic_courses()
+                return queryset.of_previous_academic_courses()
         else:
             return queryset

@@ -34,7 +34,7 @@ class AfterSchoolRegistration(models.Model):
         return f'{self.after_school_edition}, {self.child}'
 
     def clean(self):
-        if hasattr(self, 'holder'):
+        if hasattr(self, 'holder') and hasattr(self, 'child'):
             if not self.holder.parent.family_set.filter(id=self.child.family.id).exists():
                 raise ValidationError(_('The selected bank account does not belong to the child\'s family'))
 

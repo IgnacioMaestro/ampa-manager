@@ -13,4 +13,4 @@ class TestMembershipRemittance(TestCase):
             MembershipRemittance, created_at=datetime, name=name)
         self.assertEqual(
             membership_remittance.complete_name,
-            str(membership_remittance.course) + ' - ' + name + ' ('+ datetime.strftime("%Y%m%d_%H%M%S") + ')')
+            str(membership_remittance.course) + ' - ' + name + ' (' + datetime.strftime("%d/%m/%y") + ')')

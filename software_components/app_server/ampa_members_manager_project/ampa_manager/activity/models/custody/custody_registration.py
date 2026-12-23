@@ -37,8 +37,9 @@ class CustodyRegistration(models.Model):
         return f'{self.custody_edition}, {self.child}, {self.assisted_days}, {_("days")}, {self.holder.bank_account}'
 
     def clean(self):
-        if self.holder and not self.holder.parent.family_set.filter(id=self.child.family.id).exists():
-            raise ValidationError(_('The selected bank account does not belong to the child\'s family'))
+        if hasattr(self, 'holder') and hasattr(self, 'child'):
+            if not self.holder.parent.family_set.filter(id=self.child.family.id).exists():
+                raise ValidationError(_('The selected bank account does not belong to the child\'s family'))
 
     def calculate_price(self) -> float:
         assisted_days_for_charge: int = min([self.assisted_days, self.custody_edition.max_days_for_charge])

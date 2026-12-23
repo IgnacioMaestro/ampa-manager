@@ -15,7 +15,8 @@ from ampa_manager.family.models.family import Family
 
 
 class MembershipRemittanceCreator:
-    def __init__(self, families: QuerySet[Family], course: AcademicCourse, payment_date: date):
+    def __init__(self, families: QuerySet[Family], course: AcademicCourse,
+                 payment_date: Optional[date] = None):
         self.__families = families
         self.__course = course
         self.__payment_date = payment_date

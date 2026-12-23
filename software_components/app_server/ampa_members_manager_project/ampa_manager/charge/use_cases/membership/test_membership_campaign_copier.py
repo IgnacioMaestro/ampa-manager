@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.test import TestCase
 from django.urls import reverse
 
@@ -56,7 +57,9 @@ class TestMembershipCampaignCopier(TestCase):
         response = self.client.post(reverse('import_last_course_members'), {})
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Socios del año pasado copiados')
+        self.assertContains(response, 'Socios del curso pasado copiados')
+        self.assertEqual(
+            [message.level for message in response.context['messages']], [messages.INFO])
         self.assertEqual(response.context['members_active_course'], 1)
         self.assertTrue(response.context['members_copied'])
         self.assertTrue(self.has_active_membership(self.renew_family))

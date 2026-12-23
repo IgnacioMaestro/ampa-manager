@@ -1,3 +1,4 @@
+from decimal import Decimal
 from typing import Optional
 
 from django.utils.translation import gettext_lazy as _
@@ -28,6 +29,8 @@ class AfterSchoolEditionImporter:
             error_message = self.validate_fields()
 
             if error_message is None:
+                self.price_for_member = self.to_price(self.price_for_member)
+                self.price_for_no_member = self.to_price(self.price_for_no_member)
                 self.edition = self.find_edition()
                 if self.edition:
                     self.manage_found_edition()
@@ -39,6 +42,10 @@ class AfterSchoolEditionImporter:
             self.result.set_error(str(e))
 
         return self.result
+
+    @staticmethod
+    def to_price(value: float) -> Decimal:
+        return round(Decimal(str(value)), 2)
 
     def find_edition(self) -> Optional[AfterSchoolEdition]:
         editions = AfterSchoolEdition.objects.with_code(self.code).of_course(self.academic_course)
@@ -55,7 +62,7 @@ class AfterSchoolEditionImporter:
     def manage_not_found_edition(self):
         edition = AfterSchoolEdition.objects.create(
             after_school=self.after_school, academic_course=self.academic_course, code=self.code, period=self.period,
-            timetable=self.timetable, price_for_member=self.price_for_member,
+            timetable=self.timetable, levels=self.levels, price_for_member=self.price_for_member,
             price_for_no_member=self.price_for_no_member)
         self.result.set_created(edition)
 

@@ -58,7 +58,7 @@ class CampsImporter(BaseImporter):
 
             FamilyHoldersConsolidator(family).consolidate()
 
-            if not family.update_camps_holder:
+            if not family.camps_holder:
                 row.set_error('Missing bank account')
                 return
 

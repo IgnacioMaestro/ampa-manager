@@ -49,6 +49,7 @@ class AfterSchoolRegistrationImporter:
         if self.registration.holder != self.holder:
             modified_fields = [ModifiedField(_('Holder'), self.registration.holder, self.holder)]
             self.registration.holder = self.holder
+            self.registration.save()
             self.result.set_updated(self.registration, modified_fields)
         else:
             self.result.set_not_modified(self.registration)

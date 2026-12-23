@@ -123,16 +123,16 @@ class FamilyAdmin(admin.ModelAdmin):
 
     @admin.action(description=gettext_lazy("Complete missing holders"))
     def complete_holders(self, request, families: QuerySet[Family]):
-        custody_holders_before = families.exclude(camps_holder=None).count()
-        after_school_holders_before = families.exclude(camps_holder=None).count()
+        custody_holders_before = families.exclude(custody_holder=None).count()
+        after_school_holders_before = families.exclude(after_school_holder=None).count()
         camps_holders_before = families.exclude(camps_holder=None).count()
         membership_holders_before = families.exclude(membership_holder=None).count()
 
         for family in families:
             AutoCompleteHolders.complete_holders(family)
 
-        custody_holders_after = families.exclude(camps_holder=None).count()
-        after_school_holders_after = families.exclude(camps_holder=None).count()
+        custody_holders_after = families.exclude(custody_holder=None).count()
+        after_school_holders_after = families.exclude(after_school_holder=None).count()
         camps_holders_after = families.exclude(camps_holder=None).count()
         membership_holders_after = families.exclude(membership_holder=None).count()
 

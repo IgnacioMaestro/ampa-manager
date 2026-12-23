@@ -48,6 +48,7 @@ class FamilyImporter:
         if self.family_surnames and self.family_surnames != self.family.surnames:
             modified_fields = [ModifiedField(_('Surnames'), self.family.surnames, self.family_surnames)]
             self.family.surnames = self.family_surnames
+            self.family.save()
             self.result.set_updated(self.family, modified_fields)
         else:
             self.result.set_not_modified(self.family)
