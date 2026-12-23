@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.core import mail
 from django.test import SimpleTestCase, override_settings
 
@@ -40,3 +42,15 @@ class TestMailer(SimpleTestCase):
         self.send([])
 
         self.assertEqual(len(mail.outbox), 0)
+
+    @override_settings(USE_TEST_EMAIL_INSTEAD_FAMILIES_EMAILS=False)
+    @patch('ampa_manager.utils.mailer.EmailMultiAlternatives.send', side_effect=[Exception('SMTP error'), 1])
+    def test_continues_with_next_batches_when_one_fails(self, send):
+        emails = [f'family{i}@example.com' for i in range(Mailer.MAX_ADDRESSES_IN_A_SINGLE_MAIL + 1)]
+
+        result = self.send(emails)
+
+        self.assertEqual(send.call_count, 2)
+        self.assertEqual(result.error_emails, emails[:-1])
+        self.assertEqual(result.success_emails, emails[-1:])
+        self.assertEqual(result.error, 'SMTP error')

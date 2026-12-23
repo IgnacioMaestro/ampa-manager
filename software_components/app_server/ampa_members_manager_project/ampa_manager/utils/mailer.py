@@ -37,8 +37,7 @@ class Mailer:
                     result.append_success_emails(batch_emails)
                 except Exception as e:
                     result.append_error_emails(batch_emails)
-                    result.error = str(e)
-                    break
+                    result.error = f'{result.error}. {e}' if result.error else str(e)
         return result
 
     @classmethod
