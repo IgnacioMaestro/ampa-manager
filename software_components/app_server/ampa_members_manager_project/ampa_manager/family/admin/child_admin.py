@@ -4,7 +4,6 @@ from django.http import HttpResponse
 from django.utils.translation import gettext_lazy as _, gettext_lazy
 from openpyxl.workbook import Workbook
 
-from ampa_manager.academic_course.models.active_course import ActiveCourse
 from ampa_manager.academic_course.models.level import Level
 from ampa_manager.activity.admin.after_school_admin import AfterSchoolRegistrationInline
 from ampa_manager.activity.admin.camps_admin import CampsRegistrationInline

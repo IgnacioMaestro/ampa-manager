@@ -10,7 +10,6 @@ from ampa_manager.activity.models.custody.custody_registration_queryset import C
 from ampa_manager.family.models.child import Child
 from ampa_manager.family.models.holder.holder import Holder
 from ampa_manager.family.models.membership import Membership
-from ampa_manager.utils.currency_utils import CurrencyUtils
 from ampa_manager.utils.utils import Utils
 
 

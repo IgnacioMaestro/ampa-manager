@@ -6,7 +6,6 @@ from django.utils import timezone
 from ..models.holder.holder import Holder
 from ..models.state import State
 from ...activity.admin.after_school_admin import AfterSchoolRegistrationInline
-from ...activity.models.after_school.after_school_registration import AfterSchoolRegistration
 from ...charge.models.after_school_charge.after_school_receipt import AfterSchoolReceipt
 from ...charge.models.camps.camps_receipt import CampsReceipt
 from ...charge.models.custody.custody_receipt import CustodyReceipt

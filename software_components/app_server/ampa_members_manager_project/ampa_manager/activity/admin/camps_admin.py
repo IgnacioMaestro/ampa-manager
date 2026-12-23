@@ -3,7 +3,6 @@ from typing import Optional
 from django.contrib import admin, messages
 from django.db.models import QuerySet
 from django import forms
-from django.http import HttpResponse
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _, gettext_lazy
 
@@ -18,8 +17,7 @@ from ampa_manager.activity.admin.registration_filters import (
 from ampa_manager.activity.models.camps.camps_edition import CampsEdition
 from ampa_manager.activity.models.camps.camps_registration import CampsRegistration
 from ampa_manager.charge.models.camps.camps_remittance import CampsRemittance
-from (ampa_manager.charge.use_cases.camps.camps_remittance_creator
-      .camps_remittance_creator) import \
+from ampa_manager.charge.use_cases.camps.camps_remittance_creator.camps_remittance_creator import \
     CampsRemittanceCreator
 from ampa_manager.charge.use_cases.remittance_creator_error import \
     RemittanceCreatorError
@@ -99,10 +97,10 @@ class CampsEditionAdmin(admin.ModelAdmin):
         ),
         (_('Remittance'), {'fields': ('remittance',), }),
     )
-readonly_fields = [
-    'remittance', 'members_registrations', 'no_members_registrations',
-    'registrations',
-]
+    readonly_fields = [
+        'remittance', 'members_registrations', 'no_members_registrations',
+        'registrations',
+    ]
     ordering = ['-academic_course', '-id']
     list_filter = ['academic_course__initial_year', CampsEditionHasRemittanceFilter]
     list_per_page = 25
@@ -141,12 +139,12 @@ readonly_fields = [
                 message=message,
                 level=messages.ERROR,
             )
-url = camps_remittance.get_admin_url()
-message = mark_safe(
-    _("Activity remittance created") + " (<a href=\"" + url + "\">" + _(
-        "View details",
-    ) + "</a>)",
-)
+        url = camps_remittance.get_admin_url()
+        message = mark_safe(
+            _("Activity remittance created") + " (<a href=\"" + url + "\">" + _(
+                "View details",
+            ) + "</a>)",
+        )
         return self.message_user(request=request, message=message)
 
     @admin.action(description=gettext_lazy("Export family emails to CSV"))
